@@ -1,3 +1,16 @@
+:root {
+  --color-text: #000;
+  --color-surface: #fff;
+  --color-product: #eee;
+  --color-remove: red;
+
+  --cart-height: 5rem;
+  --cart-item-width: 4rem;
+  --cart-badge-size: 1.2rem;
+}
+
+/* Base */
+
 *,
 *::before,
 *::after {
@@ -8,7 +21,7 @@
 
 button {
   border: none;
-  color: inherit;
+  color: var(--color-text);
 }
 
 button:enabled {
@@ -24,39 +37,42 @@ button:enabled {
   white-space: nowrap;
 }
 
-/* Products */
+/* Product grid */
 
 .grid {
+  --columns: 3;
+
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: 1rem;
   padding: 1rem;
 }
 
 @media (max-width: 1119px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --columns: 2;
   }
 }
 
 @media (max-width: 700px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr);
+    --columns: 1;
   }
 }
+
+/* Product card */
 
 .product {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   justify-content: space-between;
   border-radius: 1rem;
-  background-color: #eee;
+  background-color: var(--color-product);
 }
 
 .product__image {
-  flex-grow: 1;
   display: flex;
+  flex-grow: 1;
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
@@ -70,7 +86,7 @@ button:enabled {
   mix-blend-mode: difference;
 }
 
-/* Sold out */
+/* Sold out: the image turns grey */
 .product:disabled .product__image {
   mix-blend-mode: luminosity;
 }
@@ -80,7 +96,7 @@ button:enabled {
   align-items: baseline;
   justify-content: space-between;
   padding: 1rem;
-  color: #000;
+  color: var(--color-text);
   font-size: 2rem;
 }
 
@@ -92,17 +108,17 @@ button:enabled {
   font-family: monospace;
 }
 
-/* Cart */
+/* Cart bar */
 
 .cart {
   position: fixed;
-  bottom: -5rem;
-  left: 0;
   right: 0;
-  height: 5rem;
-  background-color: rgba(255, 255, 255, 0.7);
-  /* Animate `bottom`, not `transform`: a transform would make .cart__items
-     move together with the bar, and the images would miss their places. */
+  bottom: calc(-1 * var(--cart-height));
+  left: 0;
+  height: var(--cart-height);
+  background-color: rgb(255 255 255 / 0.7);
+  /* Not `transform`: it would move .cart__items together with the bar,
+     and the flying images would miss their places. */
   transition: bottom 300ms linear;
 }
 
@@ -125,9 +141,8 @@ button:enabled {
   width: 5rem;
   height: 3rem;
   border-radius: 3rem;
-  background-color: #fff;
-  color: #000;
-  box-shadow: rgba(149, 157, 165, 0.2) 0 8px 24px;
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 24px rgb(149 157 165 / 0.2);
 }
 
 .cart__price {
@@ -148,10 +163,12 @@ button:enabled {
   height: 1rem;
   padding: 0.05rem 0.25rem 0;
   border-radius: 1rem;
-  background-color: #000;
-  color: #fff;
-  box-shadow: rgba(0, 0, 0, 0.3) 0 4px 12px;
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
 }
+
+/* Cart item */
 
 .cart-item {
   position: relative;
@@ -159,35 +176,32 @@ button:enabled {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 4rem;
-  height: 5rem;
+  width: var(--cart-item-width);
+  height: var(--cart-height);
 }
 
 .cart-item__image {
   flex-shrink: 0;
   width: auto;
+  max-width: var(--cart-height);
   height: auto;
-  max-width: 5rem;
-  max-height: 5rem;
-}
-
-/* The first image is still on its way: keep its place, but show nothing */
-.cart-item--empty > :not(.flying) {
-  visibility: hidden;
+  max-height: var(--cart-height);
 }
 
 .cart-item__count,
 .cart-item__remove {
   position: absolute;
   right: 0;
-  min-width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 0.6rem;
-  background-color: #fff;
+  min-width: var(--cart-badge-size);
+  height: var(--cart-badge-size);
+  border-radius: calc(var(--cart-badge-size) / 2);
+  background-color: var(--color-surface);
   font-family: inherit;
   font-size: 1rem;
   text-align: center;
-  box-shadow: rgba(0, 0, 0, 0.05) 0 1px 5px, rgba(0, 0, 0, 0.08) 0 0 0 1px;
+  box-shadow:
+    0 1px 5px rgb(0 0 0 / 0.05),
+    0 0 0 1px rgb(0 0 0 / 0.08);
 }
 
 .cart-item__count {
@@ -196,12 +210,18 @@ button:enabled {
 
 .cart-item__remove {
   bottom: 0.2rem;
-  color: red;
+  color: var(--color-remove);
   line-height: 1;
 }
 
-/* The copy that flies from the product to the cart, see fly() in script.js */
-.flying {
+/* The first piece is still flying: keep its place, but show only the flying image */
+.cart-item--empty > :not(.flying-image) {
+  visibility: hidden;
+}
+
+/* Flying image: placed at the end of its path, moved by js/flight.js */
+
+.flying-image {
   position: absolute;
   top: 50%;
   left: 50%;
