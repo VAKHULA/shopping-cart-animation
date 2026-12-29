@@ -1,28 +1,66 @@
-## Shopping Cart Animation
+**English** · [Українська](README.uk.md)
 
-inspired by [https://codepen.io/AbubakerSaeed/pen/poEMOXd](https://codepen.io/AbubakerSaeed/pen/poEMOXd)
+# Shopping Cart Animation
 
-[Demo](https://shopping.vakhula.dev/)
+Click a plant and it flies into the shopping cart. Plain HTML, CSS and JavaScript. No libraries and no build step: Yarn is only used for the local dev server.
 
-## Getting Started
+**Live preview:** https://vakhula.github.io/shopping-cart-animation/
 
-First, run the development server:
+Inspired by [this CodePen by AbubakerSaeed](https://codepen.io/AbubakerSaeed/pen/poEMOXd). Based on [github-pages-starter](https://github.com/VAKHULA/github-pages-starter).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+```
+index.html     page and the templates for a product and a cart item
+style.css      styles
+script.js      product list, cart and animation
+assets/        product images
+404.html       "page not found" page
+package.json   dev server (five-server)
+.nvmrc         Node.js version (26)
+.nojekyll      tells GitHub to publish the files as they are
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dev server
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+Requires Node.js 26 and Yarn. With nvm, switch to the right Node.js version in the project folder:
+
+```sh
+nvm use
+```
+
+Install once:
+
+```sh
+yarn install
+```
+
+Then start it:
+
+```sh
+yarn dev
+```
+
+It opens `http://localhost:5500` and reloads the page every time you save a file.
+
+The path to the project folder must not contain a colon (`:`), otherwise Yarn can't find `five-server`.
+
+## Change the products
+
+Edit the `products` list at the top of `script.js`. Put new images in `assets/` and set `width` and `height` to the image's own size.
+
+## Publish
+
+Once: on GitHub, open Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save.
+
+After that, publish every change with:
+
+```sh
+git add -A && git commit -m "Describe the change" && git push
+```
+
+For a custom domain, add a file named `CNAME` that contains the domain, and replace `/shopping-cart-animation/` with `/` in the links in `404.html`.
 
 ## TODO
 
-- fix CLS of images
 - add sort/filter sidebar
 - add Github link
 - add action to buy button

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Shopping Cart Animation</title>
+  <meta name="description" content="Plants fly into the shopping cart when you click them. Plain HTML, CSS and JavaScript.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><style>svg{stroke:%23111}@media(prefers-color-scheme:dark){svg{stroke:%23eee}}</style><circle cx='9' cy='21' r='1'/><circle cx='20' cy='21' r='1'/><path d='M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Shopping Cart Animation</h1>
+    <div class="grid" id="products"></div>
+    <noscript><p>This demo needs JavaScript.</p></noscript>
+  </main>
+
+  <section class="cart" id="cart" aria-label="Shopping cart" inert>
+    <ul class="cart__items" id="cart-items"></ul>
+    <button class="cart__buy" type="button">
+      <span class="visually-hidden">Buy</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="cart__price" id="cart-price">$0</span>
+      <span class="cart__count" id="cart-count">0</span>
+    </button>
+  </section>
+
+  <template id="product-template">
+    <button class="product" type="button">
+      <span class="product__image"><img alt=""></span>
+      <span class="product__footer">
+        <span class="product__name"></span>
+        <span class="product__price"></span>
+      </span>
+    </button>
+  </template>
+
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <span class="cart-item__count" hidden></span>
+      <button class="cart-item__remove" type="button">x</button>
+    </li>
+  </template>
+</body>
+</html>
